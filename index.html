@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Baseball Cards</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Intern Records</p>
+        <h1>View the public intern roster.</h1>
+        <p class="hero-text">This site displays published intern photos and basic baseball card information from a static data file.</p>
+        <p id="app-status" class="status-message" aria-live="polite"></p>
+      </div>
+      <div class="hero-controls">
+        <div class="hero-badge">
+          <span>Total Records</span>
+          <strong id="intern-count">0 Interns</strong>
+        </div>
+        <button type="button" id="print-cards-button" class="ghost-button">Print Cards</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel search-panel">
+        <div class="section-heading">
+          <p class="section-kicker">Search</p>
+          <h2>Find Intern</h2>
+        </div>
+
+        <label class="search-box">
+          <span class="sr-only">Search interns</span>
+          <input type="search" id="search-input" placeholder="Search by name, school, degree, or source">
+        </label>
+
+        <div id="search-results" class="search-results" aria-live="polite"></div>
+      </section>
+
+      <section class="panel card-panel">
+        <div class="section-heading">
+          <p class="section-kicker">Card</p>
+        </div>
+
+        <div id="empty-card-state" class="empty-state">
+          Select a record to view the intern card.
+        </div>
+
+        <article id="intern-card" class="intern-card hidden" aria-live="polite">
+          <div class="card-top">
+            <div class="photo-frame">
+              <img id="card-photo" alt="">
+            </div>
+            <div class="card-identity">
+              <p id="card-name" class="card-name-label"></p>
+              <p id="card-school" class="card-school"></p>
+              <p id="card-academics" class="card-academics"></p>
+            </div>
+          </div>
+
+          <div class="card-details">
+            <section class="detail-block detail-block-wide">
+              <h4>Additional Information</h4>
+              <dl class="detail-grid">
+                <div>
+                  <dt>Source</dt>
+                  <dd id="card-source"></dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="detail-block">
+              <h4>Previous Internships</h4>
+              <ul id="card-internships" class="detail-list"></ul>
+            </section>
+
+            <section class="detail-block">
+              <h4>Interviewed By</h4>
+              <ul id="card-interviewers" class="detail-list"></ul>
+            </section>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <section id="print-sheet" class="print-sheet" aria-hidden="true"></section>
+
+  <script src="public-app.js"></script>
+</body>
+</html>
